@@ -59,7 +59,7 @@ Config.now(function()
           require("nvim-treesitter").install(lang):wait()
         end
         vim.treesitter.start()
-        require("nvim-treesitter").indentexpr()
+        vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       end
     end,
   })
