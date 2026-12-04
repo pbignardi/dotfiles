@@ -41,8 +41,8 @@ map_now("n", "<leader>ff", ":Pick all_files<CR>", { desc = "files" })
 map_now("n", "<leader>fg", ":Pick grep_live<CR>", { desc = "grep" })
 map_later("n", "<leader>fc", ":Pick colorschemes<CR>", { desc = "color schemes" })
 map_later("n", "<leader>fk", ":Pick git_hunks<CR>", { desc = "git hunks" })
-map_later("n", "<leader>df", ":Pick file_diagnostic<CR>", { desc = "diagnostics" })
-map_later("n", "<leader>dw", ":Pick diagnostic<CR>", { desc = "diagnostics (workspace)" })
+map_later("n", "<leader>kf", ":Pick file_diagnostic<CR>", { desc = "diagnostics" })
+map_later("n", "<leader>kw", ":Pick diagnostic<CR>", { desc = "diagnostics (workspace)" })
 
 -- lsp keybinds
 map_later("n", "<C-k>", vim.lsp.buf.signature_help, { desc = "signature help" })
@@ -56,3 +56,19 @@ map_later("n", "<leader>gO", ":Pick lsp scope='document_symbol'<CR>", { desc = "
 map_later("n", "<leader>gS", ":Pick lsp scope='workspace_symbol_live'<CR>", { desc = "workspace symbols" })
 map_later("n", "<leader>gpd", ":Pick lsp scope='definition'<CR>", { desc = "pick definition" })
 map_later("n", "<leader>gpD", ":Pick lsp scope='declaration'<CR>", { desc = "pick declaration" })
+
+-- toggleterm
+map_later("n", "<leader>tt", ":ToggleTerm direction=float<CR>", { desc = "toggle terminal" })
+
+-- debug
+map_later(
+  "n",
+  "<leader>dt",
+  ":lua require('dap').toggle_breakpoint()<CR>",
+  { desc = "toggle breakpoint", silent = true }
+)
+map_later("n", "<leader>dc", ":lua require('dap').continue()<CR>", { desc = "continue", silent = true })
+map_later("n", "<leader>do", ":lua require('dap').step_over()<CR>", { desc = "step over", silent = true })
+map_later("n", "<leader>di", ":lua require('dap').step_into()<CR>", { desc = "step into", silent = true })
+map_later("n", "<leader>du", ":lua require('dap').step_out()<CR>", { desc = "step out", silent = true })
+map_later("n", "<leader>dr", ":lua require('dap').repl.toggle()<CR>", { desc = "toggle repl", silent = true })

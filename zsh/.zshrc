@@ -66,8 +66,8 @@ eval "$(zoxide init zsh)"
 
 # setup xum sessionizer
 # eval "$(xum zsh)"
-bindkey -s "^b" "xum create^M"
-bindkey -s "^f" "xum switch^M"
+# bindkey -s "^b" "xum create^M"
+# bindkey -s "^f" "xum switch^M"
 
 
 # setup pyenv and pyenv-virtualenv

@@ -43,7 +43,7 @@ Config.now(function()
   statuscolumn.setup {
     content = statuscolumn.gen_content.main {
       -- { pos = "cursor", sep = "▍" },
-      { format = "lf=s", sep = "▍" },
+      -- { format = "lf=s", sep = "▍" },
     },
   }
 end)
@@ -172,9 +172,10 @@ Config.later(function()
       clue.gen_clues.marks(),
       clue.gen_clues.registers(),
       clue.gen_clues.z(),
+      { mode = "n", keys = "<leader>d", desc = "+debug" },
       { mode = "n", keys = "<leader>g", desc = "+lsp" },
       { mode = "n", keys = "<leader>gp", desc = "+pick" },
-      { mode = "n", keys = "<leader>d", desc = "+diagnostic" },
+      { mode = "n", keys = "<leader>k", desc = "+diagnostic" },
       { mode = "n", keys = "<leader>f", desc = "+fuzzyfind" },
       { mode = "n", keys = "<leader>s", desc = "+sessions" },
       { mode = "n", keys = "<leader>t", desc = "+trailspace" },
