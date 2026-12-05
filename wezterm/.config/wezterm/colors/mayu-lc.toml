@@ -1,0 +1,19 @@
+# mayu-lc, converted from alacritty/.config/alacritty/themes/mayu-lc.toml
+
+[colors]
+foreground = "#C6C6C6"
+background = "#161616"
+
+# alacritty draws the cursor and selection by inverting the cell colors
+cursor_bg = "#C6C6C6"
+cursor_fg = "#161616"
+cursor_border = "#C6C6C6"
+selection_fg = "#161616"
+selection_bg = "#C6C6C6"
+
+#         black      red        green      yellow     blue       magenta    cyan       white
+ansi = ["#0E0E0E", "#f59f92", "#dbd082", "#eabb97", "#bcc0f9", "#b77b8f", "#77c1c5", "#e8e8e8"]
+brights = ["#717171", "#f59f92", "#dbd082", "#eabb97", "#bcc0f9", "#b77b8f", "#77c1c5", "#e8e8e8"]
+
+[metadata]
+name = "mayu-lc"
