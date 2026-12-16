@@ -67,30 +67,28 @@ end)
 -- define and configure textobjects
 local textobject_move = {
   -- function
-  { lhs = "]f", method = "goto_next_start", tag = "@function.outer" },
-  { lhs = "[f", method = "goto_previous_start", tag = "@function.outer" },
-  { lhs = "]F", method = "goto_next_end", tag = "@function.outer" },
-  { lhs = "[F", method = "goto_previous_end", tag = "@function.outer" },
+  { lhs = "]f", method = "goto_next_start", tag = "@function.outer", desc = "next function start" },
+  { lhs = "[f", method = "goto_previous_start", tag = "@function.outer", desc = "previous function start" },
+  { lhs = "]F", method = "goto_next_end", tag = "@function.outer", desc = "next function end" },
+  { lhs = "[F", method = "goto_previous_end", tag = "@function.outer", desc = "previous function end" },
   -- class
-  { lhs = "]c", method = "goto_next_start", tag = "@class.outer" },
-  { lhs = "[c", method = "goto_previous_start", tag = "@class.outer" },
-  { lhs = "]C", method = "goto_next_end", tag = "@class.outer" },
-  { lhs = "[C", method = "goto_previous_end", tag = "@class.outer" },
+  { lhs = "]c", method = "goto_next_start", tag = "@class.outer", desc = "next class start" },
+  { lhs = "[c", method = "goto_previous_start", tag = "@class.outer", desc = "previous class start" },
+  { lhs = "]C", method = "goto_next_end", tag = "@class.outer", desc = "next class end" },
+  { lhs = "[C", method = "goto_previous_end", tag = "@class.outer", desc = "previous class end" },
   -- function parameters
-  { lhs = "]v", method = "goto_next_start", tag = "@parameter.outer" },
-  { lhs = "[v", method = "goto_previous_start", tag = "@parameter.outer" },
+  { lhs = "]v", method = "goto_next_start", tag = "@parameter.outer", desc = "next parameter" },
+  { lhs = "[v", method = "goto_previous_start", tag = "@parameter.outer", desc = "previous parameter" },
   -- loop
-  { lhs = "]l", method = "goto_next_start", tag = { "@loop.inner", "@loop.outer" } },
-  { lhs = "[l", method = "goto_previous_start", tag = { "@loop.inner", "@loop.outer" } },
+  { lhs = "]l", method = "goto_next_start", tag = { "@loop.inner", "@loop.outer" }, desc = "next loop" },
+  { lhs = "[l", method = "goto_previous_start", tag = { "@loop.inner", "@loop.outer" }, desc = "previous loop" },
 }
 
 local textobject_select = {
-  { lhs = "av", method = "select_textobject", tag = "@parameter.outer" },
-  { lhs = "iv", method = "select_textobject", tag = "@parameter.inner" },
-  { lhs = "al", method = "select_textobject", tag = "@loop.outer" },
-  { lhs = "il", method = "select_textobject", tag = "@loop.inner" },
-  { lhs = "ial", method = "select_textobject", tag = "@assignment.lhs" },
-  { lhs = "iar", method = "select_textobject", tag = "@assignment.rhs" },
+  { lhs = "av", method = "select_textobject", tag = "@parameter.outer", desc = "parameter" },
+  { lhs = "iv", method = "select_textobject", tag = "@parameter.inner", desc = "parameter" },
+  { lhs = "ial", method = "select_textobject", tag = "@assignment.lhs", desc = "assignment left side" },
+  { lhs = "iar", method = "select_textobject", tag = "@assignment.rhs", desc = "assignment right side" },
 }
 
 Config.later(function()
@@ -99,7 +97,7 @@ Config.later(function()
   for _, map in ipairs(textobject_move) do
     vim.keymap.set({ "n", "x", "o" }, map.lhs, function()
       tsmove[map.method](map.tag, "textobjects")
-    end)
+    end, { desc = map.desc })
   end
 
   -- set textobjects move keymaps
@@ -107,6 +105,6 @@ Config.later(function()
   for _, map in ipairs(textobject_select) do
     vim.keymap.set({ "x", "o" }, map.lhs, function()
       tsselect[map.method](map.tag, "textobjects")
-    end)
+    end, { desc = map.desc })
   end
 end)

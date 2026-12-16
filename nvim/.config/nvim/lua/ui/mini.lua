@@ -107,6 +107,40 @@ Config.later(function()
   }
 end)
 
+-- textobject hints: mini.ai and builtin objects are not keymaps, so
+-- describe them here (treesitter ones show up via their keymap desc)
+local textobjects = {
+  f = "function definition",
+  c = "class definition",
+  o = "function call",
+  r = "loop (repeat)",
+  a = "argument",
+  b = "brackets ) ] }",
+  q = "quotes \" ' `",
+  t = "tag",
+  ["?"] = "prompt for edges",
+  ["("] = "( )",
+  ["["] = "[ ]",
+  ["{"] = "{ }",
+  ["<"] = "< >",
+  ['"'] = '" "',
+  ["'"] = "' '",
+  ["`"] = "` `",
+  w = "word",
+  W = "WORD",
+  s = "sentence",
+  p = "paragraph",
+}
+
+local textobject_clues = {}
+for _, mode in ipairs { "o", "x" } do
+  for _, prefix in ipairs { "a", "i" } do
+    for key, desc in pairs(textobjects) do
+      table.insert(textobject_clues, { mode = mode, keys = prefix .. key, desc = desc })
+    end
+  end
+end
+
 -- key hinting
 Config.later(function()
   local clue = require "mini.clue"
@@ -138,6 +172,10 @@ Config.later(function()
 
       -- `z` key
       { mode = { "n", "x" }, keys = "z" },
+
+      -- textobjects (after an operator or in visual mode)
+      { mode = { "o", "x" }, keys = "a" },
+      { mode = { "o", "x" }, keys = "i" },
     },
 
     clues = {
@@ -155,6 +193,7 @@ Config.later(function()
       { mode = "n", keys = "<leader>f", desc = "+fuzzyfind" },
       { mode = "n", keys = "<leader>s", desc = "+sessions" },
       { mode = "n", keys = "<leader>t", desc = "+trailspace" },
+      textobject_clues,
     },
   }
 end)
