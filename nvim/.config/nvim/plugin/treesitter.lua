@@ -85,8 +85,6 @@ local textobject_move = {
 }
 
 local textobject_select = {
-  { lhs = "af", method = "select_textobject", tag = "@function.outer" },
-  { lhs = "if", method = "select_textobject", tag = "@function.inner" },
   { lhs = "av", method = "select_textobject", tag = "@parameter.outer" },
   { lhs = "iv", method = "select_textobject", tag = "@parameter.inner" },
   { lhs = "al", method = "select_textobject", tag = "@loop.outer" },

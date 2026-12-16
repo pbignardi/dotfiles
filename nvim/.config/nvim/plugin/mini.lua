@@ -5,7 +5,17 @@
 Config.now(require("mini.basics").setup)
 
 -- mini.ai
-Config.later(require("mini.ai").setup)
+-- f: function definition, c: class definition (treesitter), o: function call
+Config.later(function()
+  local ai = require "mini.ai"
+  ai.setup {
+    custom_textobjects = {
+      f = ai.gen_spec.treesitter { a = "@function.outer", i = "@function.inner" },
+      c = ai.gen_spec.treesitter { a = "@class.outer", i = "@class.inner" },
+      o = ai.gen_spec.function_call(),
+    },
+  }
+end)
 
 -- mini.surround
 Config.later(require("mini.surround").setup)
