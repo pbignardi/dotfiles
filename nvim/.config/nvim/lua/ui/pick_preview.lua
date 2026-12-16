@@ -1,7 +1,7 @@
 -- Always-visible preview window for mini.pick.
 --
 -- Usage (in mini.pick setup):
---   window = { config = require("pick_preview").win_config }
+--   window = { config = require("ui.pick_preview").win_config }
 --
 -- The picker and the preview share one centered box. If the editor is wide
 -- enough the preview goes to the right of the picker, otherwise below it.

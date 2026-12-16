@@ -1,9 +1,5 @@
 -- Completions with blink.cmp for completion menu
 
-if vim.g.vscode then
-  return
-end
-
 -- install blink.cmp
 vim.pack.add {
   {
@@ -40,4 +36,5 @@ local config = {
 
 Config.later(function()
   require("blink.cmp").setup(config)
+  MiniIcons.tweak_lsp_kind()
 end)

@@ -1,3 +1,7 @@
+if vim.g.vscode then
+  return
+end
+
 local map = function(lhs, rhs, desc)
   vim.keymap.set("n", lhs, rhs, { buffer = 0, desc = desc })
 end

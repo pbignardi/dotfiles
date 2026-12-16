@@ -1,5 +1,5 @@
 -- treesitter setup
--- Configure treesitter, textobjects and context
+-- Configure treesitter and textobjects (context lives in lua/ui/treesitter_context.lua)
 
 -- setup treesitter update before plugin installation
 vim.api.nvim_create_autocmd("PackChanged", {
@@ -18,11 +18,9 @@ vim.api.nvim_create_autocmd("PackChanged", {
 vim.pack.add {
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
-  "https://github.com/nvim-treesitter/nvim-treesitter-context",
 }
 
 Config.now(require("nvim-treesitter").setup)
-Config.now(require("treesitter-context").setup)
 Config.now(function()
   require("nvim-treesitter-textobjects").setup {
     move = {

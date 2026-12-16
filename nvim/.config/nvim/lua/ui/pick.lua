@@ -1,14 +1,26 @@
--- mini.pick custom pickers
+-- mini.pick configuration, custom pickers and picker keymaps
 --
--- Define the following custom pickers
--- - files_fd
--- - buffers (for open buffers)
--- - file_diagnostic
--- - pick_pickers
+-- Custom pickers: all_files (fd), open_buffers, file_diagnostic, pickers
 
-if vim.g.vscode then
-  return
-end
+Config.now(function()
+  require("mini.pick").setup {
+    mappings = {
+      caret_left = "<M-b>",
+      caret_right = "<M-f>",
+    },
+    window = {
+      -- picker + always-visible preview (see lua/ui/pick_preview.lua)
+      config = require("ui.pick_preview").win_config,
+    },
+  }
+end)
+
+-- configure vim.ui.select to use mini.pick
+Config.later(function()
+  vim.ui.select = function(items, opts, on_choice)
+    return MiniPick.ui_select(items, opts, on_choice, {})
+  end
+end)
 
 local files_fd = function()
   local show = function(buf_id, items, query)
@@ -127,4 +139,21 @@ Config.later(function()
   MiniPick.registry.file_diagnostic = file_diagnostic
   -- picker to search through pickers
   MiniPick.registry.pickers = pick_pickers
+end)
+
+-- picker keymaps
+Config.now(function()
+  local map = function(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { desc = desc })
+  end
+
+  map("<leader>p", ":Pick git_files<CR>", "project files")
+  map("<leader>/", ":Pick open_buffers<CR>", "open buffers")
+  map("<leader>fh", ":Pick help<CR>", "help tags")
+  map("<leader>ff", ":Pick all_files<CR>", "files")
+  map("<leader>fg", ":Pick grep_live<CR>", "grep")
+  map("<leader>fc", ":Pick colorschemes<CR>", "color schemes")
+  map("<leader>fk", ":Pick git_hunks<CR>", "git hunks")
+  map("<leader>kf", ":Pick file_diagnostic<CR>", "diagnostics")
+  map("<leader>kw", ":Pick diagnostic<CR>", "diagnostics (workspace)")
 end)

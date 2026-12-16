@@ -1,3 +1,7 @@
+-- leader keys (set first: lua/ui modules define <leader> maps before plugin/ runs)
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- use _G.config from minimax for persistent data across config scripts
 _G.Config = {}
 
@@ -25,4 +29,29 @@ Config.on_event = function(ev, f)
 end
 Config.on_filetype = function(ft, f)
   misc.safely("filetype:" .. ft, f)
+end
+
+-- UI / IDE features, skipped inside vscode-neovim.
+-- Editing features live in plugin/ and are always loaded.
+-- Order matters: mini (icons) before completions, lsp (mason) before debug.
+if not vim.g.vscode then
+  local ui_modules = {
+    "options",
+    "colors",
+    "mini",
+    "pick",
+    "lsp",
+    "completions",
+    "conform",
+    "treesitter_context",
+    "ai",
+    "term",
+    "debug",
+    "markdown",
+  }
+  for _, name in ipairs(ui_modules) do
+    Config.now(function()
+      require("ui." .. name)
+    end)
+  end
 end

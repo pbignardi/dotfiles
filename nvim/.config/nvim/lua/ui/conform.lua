@@ -1,8 +1,6 @@
--- conform.nvim configuration
+-- conform.nvim formatter interface
 
-if vim.g.vscode then
-  return
-end
+vim.pack.add { "https://github.com/stevearc/conform.nvim" }
 
 Config.later(function()
   require("conform").setup {
